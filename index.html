@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CastingPro Studio | Premium Talent Network</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Premium Navigation Header -->
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-clapperboard-list"></i> CASTING<span>PRO</span>
+        </div>
+        <nav class="nav-menu">
+            <button class="nav-link active" data-target="breakdowns-view" onclick="switchView(this)"><i class="fa-solid fa-film"></i> Breakdowns</button>
+            <button class="nav-link" data-target="profile-view" onclick="switchView(this)"><i class="fa-solid fa-user-ninja"></i> My Profile</button>
+            <button class="nav-link" data-target="cart-view" onclick="switchView(this)"><i class="fa-solid fa-box-archive"></i> Saved (<span id="cart-count">0</span>)</button>
+            <button class="nav-link" data-target="history-view" onclick="switchView(this)"><i class="fa-solid fa-history"></i> History (<span id="history-count">0</span>)</button>
+        </nav>
+    </header>
+
+    <main class="viewport-container">
+        
+        <!-- SECTION 1: BREAKDOWNS BOARD & FILTERS -->
+        <section id="breakdowns-view" class="app-view active">
+            <div class="filter-panel">
+                <h3><i class="fa-solid fa-sliders"></i> Filter Open Casting Calls</h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Min Age</label>
+                        <input type="number" id="filter-min-age" placeholder="e.g. 18" oninput="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Max Age</label>
+                        <input type="number" id="filter-max-age" placeholder="e.g. 35" oninput="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Global Location</label>
+                        <select id="filter-location" onchange="applyFilters()">
+                            <option value="">Anywhere</option>
+                            <option value="Los Angeles, CA">Los Angeles, CA</option>
+                            <option value="New York, NY">New York, NY</option>
+                            <option value="Atlanta, GA">Atlanta, GA</option>
+                            <option value="London, UK">London, UK</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Ethnicity</label>
+                        <select id="filter-ethnicity" onchange="applyFilters()">
+                            <option value="">All Ethnicities</option>
+                            <option value="Open Ethnicity">Open Ethnicity</option>
+                            <option value="Caucasian">Caucasian</option>
+                            <option value="Black / African Descent">Black / African Descent</option>
+                            <option value="Hispanic / Latino">Hispanic / Latino</option>
+                            <option value="Asian">Asian</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="breakdowns-container" class="cards-grid">
+                <!-- Injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: ACTOR PROFILE MANAGEMENT -->
+        <section id="profile-view" class="app-view">
+            <div class="profile-layout">
+                <div class="profile-sidebar card">
+                    <div class="avatar-uploader">
+                        <img id="profile-avatar-preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop" alt="Avatar">
+                        <label for="avatar-input" class="file-label-btn"><i class="fa-solid fa-camera"></i> Change Headshot</label>
+                        <input type="file" id="avatar-input" accept="image/*" onchange="previewAvatar(event)">
+                    </div>
+                    <h2 id="sidebar-stage-name">Jane Doe</h2>
+                    <p id="sidebar-agent-badge"><i class="fa-solid fa-user-tie"></i> Unrepresented</p>
+                </div>
+
+                <div class="profile-main card">
+                    <h2><i class="fa-solid fa-id-card"></i> Master Casting Profile</h2>
+                    <form id="actor-profile-form" onsubmit="saveProfile(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Stage Name</label>
+                                <input type="text" id="prof-name" value="Jane Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Legal Name</label>
+                                <input type="text" id="prof-legal" value="Jane Smith">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>Height (in cm or ft)</label>
+                                <input type="text" id="prof-height" value="5'7\"">
+                            </div>
+                            <div class="form-group">
+                                <label>Weight (lbs/kg)</label>
+                                <input type="text" id="prof-weight" value="135 lbs">
+                            </div>
+                            <div class="form-group">
+                                <label>Playing Age Range</label>
+                                <input type="text" id="prof-age" value="18-25">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Talent Agent</label>
+                                <input type="text" id="prof-agent" placeholder="Agency Name or Independent">
+                            </div>
+                            <div class="form-group">
+                                <label>Manager</label>
+                                <input type="text" id="prof-manager" placeholder="Management Co.">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Special Skills (Comma separated)</label>
+                            <textarea id="prof-skills" rows="3">Stunt Coordination, Conversational French, Stage Combat, Soprano Vocal Range</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Theatrical Resume / Credits Summary</label>
+                            <textarea id="prof-resume" rows="4">HAMLET - Ophelia - Royal Shakespeare Co.&#10;STRANGER THINGS - Guest Star - Netflix&#10;THE BEAR - Co-Star - FX Networks</textarea>
+                        </div>
+                        <button type="submit" class="action-btn success-btn"><i class="fa-solid fa-floppy-disk"></i> Save Profile Data</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SAVED AUDITIONS / CART -->
+        <section id="cart-view" class="app-view">
+            <div class="section-title-bar">
+                <h2><i class="fa-solid fa-bookmark"></i> Your Saved Breakdowns</h2>
+                <p>Roles you have short-listed to submit later.</p>
+            </div>
+            <div id="cart-container" class="cards-grid">
+                <!-- Injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: SUBMITTED AUDITION HISTORY -->
+        <section id="history-view" class="app-view">
+            <div class="section-title-bar">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Sent Submissions History</h2>
+                <p>Track your active auditions, review sub-clips, and review timestamps.</p>
+            </div>
+            <div id="history-table-wrapper" class="card">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Production / Role</th>
+                            <th>Submission Date</th>
+                            <th>File Manifest Layout</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-container">
+                        <!-- Injected via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 5: MODAL MULTI-STEP AUDITION PORTAL -->
+        <div id="audition-modal" class="modal-overlay">
+            <div class="modal-window">
+                <header class="modal-header">
+                    <h2 id="modal-project-title">Project Title Here</h2>
+                    <button class="close-modal-btn" onclick="closeAuditionModal()">&times;</button>
+                </header>
+                
+                <!-- Step Indicator Progress Bar -->
+                <div class="step-progress-bar">
+                    <div class="step-indicator active" id="step-node-1">1. Directions & Requirements</div>
+                    <div class="step-indicator" id="step-node-2">2. Side Script</div>
+                    <div class="step-indicator" id="step-node-3">3. Production Upload</div>
+                </div>
+
+                <div class="modal-body-content">
+                    <!-- Phase 1 Layout -->
+                    <div id="audition-step-1" class="wizard-phase active">
+                        <div class="info-alert">
+                            <h3><i class="fa-solid fa-circle-info"></i> Standard Submission Protocol</h3>
+                            <p>Please ensure your shooting frame configuration is horizontal (16:9), well-lit, with a clean background. No loud auxiliary noise.</p>
+                        </div>
+                        <div class="specs-block">
+                            <h4>Required Asset Checklists:</h4>
+                            <ul class="checklist-items">
+                                <li><i class="fa-solid fa-check text-accent"></i> <strong>Horizontal Slate:</strong> State your full structural stage name, profile height, agency, and profile location.</li>
+                                <li><i class="fa-solid fa-check text-accent"></i> <strong>Scene Work:</strong> Full dramatic execution of the attached text sides.</li>
+                                <li><i class="fa-solid fa-check text-accent"></i> <strong>Vocal Tape (Musical Addendum):</strong> 32-bar structural cut matching the rhythmic feel of the production scoring if applicable.</li>
+                            </ul>
+                        </div>
+                        <div class="modal-footer-actions">
+                            <button class="action-btn" onclick="advanceWizard(2)">Proceed to Script Sides <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 Layout -->
+                    <div id="audition-step-2" class="wizard-phase">
+                        <div class="script-teleprompter-box">
+                            <div class="script-header-meta">SCENE 3A - INT. AUDITION ROOM - DAY</div>
+                            <p class="script-direction">[The character stands perfectly center frame, looking slightly off-camera right toward the casting reader.]</p>
+                            <p class="script-dialogue"><strong>CHARACTER</strong><br>I used to think that making it onto this stage was the destination. But the second those stage lamps hit your face, you realize it’s just the beginning of the gauntlet.</p>
+                            <p class="script-direction">[Pauses, adjusting posture, delivering the emotional hook directly with gravity.]</p>
+                            <p class="script-dialogue"><strong>CHARACTER</strong><br>If they want a performance, I will give them something they cannot look away from.</p>
+                        </div>
+                        <div class="modal-footer-actions">
+                            <button class="action-btn neutral-btn" onclick="advanceWizard(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button class="action-btn" onclick="advanceWizard(3)">Proceed to Media Capture <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 Layout -->
+                    <div id="audition-step-3" class="wizard-phase">
+                        <div class="media-workspace-grid">
+                            <div class="upload-dropzone-box" id="dropzone">
+                                <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                                <p>Drag raw audition clips here or click to select from file storage</p>
+                                <input type="file" id="media-file-input" accept="video/*" onchange="simulateMediaProcessing(event)">
+                                
+                                <!-- Progress Tracking UI Bar -->
+                                <div id="upload-progress-container" class="upload-progress-container hidden">
+                                    <div class="progress-bar-wrapper">
+                                        <div id="upload-progress-bar" class="progress-bar-fill"></div>
+                                    </div>
+                                    <p id="upload-status-text">Processing master clip data...</p>
+                                </div>
+                            </div>
+
+                            <div class="manifest-rename-panel">
+                                <h4>File Identifier Configurations</h4>
+                                <p class="help-text">Rename your video streams accurately so the parsing agents and director can filter your slate from your script sides.</p>
+                                <div class="form-group">
+                                    <label>Clip Label Asset Name</label>
+                                    <input type="text" id="renamed-file-input" placeholder="e.g. Slate, Dramatic Scene 1, Song Track" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer-actions">
+                            <button class="action-btn neutral-btn" id="wizard-back-btn-step3" onclick="advanceWizard(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button class="action-btn success-btn" id="final-submit-btn" onclick="executeFinalAuditionCommit()" disabled><i class="fa-solid fa-paper-plane"></i> Submit Audition Track</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
