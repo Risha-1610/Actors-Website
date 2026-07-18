@@ -1,0 +1,585 @@
+/* Custom Cinematic Styling Parameters */
+:root {
+    --primary-dark: #0f0f12;
+    --card-dark: #18181c;
+    --accent-red: #e50914;
+    --accent-hover: #b80710;
+    --text-main: #f5f5f7;
+    --text-muted: #a0a0ab;
+    --border-color: #2a2a32;
+    --success-green: #22c55e;
+    --system-gray: #27272a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Premium Navigation Header */
+.app-header {
+    background-color: var(--card-dark);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-header .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.app-header .logo span {
+    color: var(--accent-red);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link:hover {
+    color: var(--text-main);
+    background-color: var(--system-gray);
+}
+
+.nav-link.active {
+    color: var(--text-main);
+    background-color: var(--accent-red);
+}
+
+/* Master Layout Framework */
+.viewport-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.app-view {
+    display: none;
+}
+
+.app-view.active {
+    display: block;
+    animation: fadeIn 0.35s ease-out;
+}
+
+/* Card Architectures */
+.card {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Filter Configuration Layout */
+.filter-panel {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.filter-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.filter-group input, .filter-group select {
+    background-color: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-main);
+    padding: 0.6rem;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+/* Casting Call Cards System */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.breakdown-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.breakdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.breakdown-header h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.meta-badge {
+    background-color: var(--system-gray);
+    color: var(--text-main);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+}
+
+.role-title {
+    color: var(--accent-red);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+.specs-inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.specs-inline-list span strong {
+    color: var(--text-main);
+}
+
+.role-description {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.card-action-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+/* Button UI Toolkit */
+.action-btn {
+    background-color: var(--accent-red);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.action-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.neutral-btn {
+    background-color: var(--system-gray);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    flex: 0 auto;
+}
+
+.neutral-btn:hover {
+    background-color: #3f3f46;
+}
+
+.success-btn {
+    background-color: var(--success-green);
+}
+
+.success-btn:hover {
+    background-color: #16a34a;
+}
+
+.action-btn:disabled {
+    background-color: var(--system-gray);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    border: none;
+}
+
+/* Profile Form Architectures */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+}
+
+.profile-sidebar {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-uploader {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.avatar-uploader img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+}
+
+.file-label-btn {
+    display: block;
+    margin-top: 0.75rem;
+    background-color: var(--system-gray);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.avatar-uploader input[type="file"] {
+    display: none;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-group input, .form-group textarea {
+    background-color: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 6px;
+    padding: 0.75rem;
+    font-size: 0.95rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.form-row.triple {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* History Data Tables */
+.history-table-wrapper {
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th, .history-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.status-badge-complete {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: var(--success-green);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Modal Framework Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-window {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 850px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-modal-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Multi-Step Wizard Engine Navigation */
+.step-progress-bar {
+    display: flex;
+    background-color: var(--primary-dark);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.step-indicator {
+    flex: 1;
+    text-align: center;
+    padding: 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+}
+
+.step-indicator.active {
+    color: var(--accent-red);
+    border-bottom-color: var(--accent-red);
+    background-color: rgba(229, 9, 20, 0.03);
+}
+
+.modal-body-content {
+    padding: 2rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.wizard-phase {
+    display: none;
+}
+
+.wizard-phase.active {
+    display: block;
+}
+
+/* Wizard Specific UI Boxes */
+.info-alert {
+    background-color: rgba(229, 9, 20, 0.08);
+    border-left: 4px solid var(--accent-red);
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.info-alert h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.script-teleprompter-box {
+    background-color: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    font-family: "Courier New", Courier, monospace;
+    color: #e4e4e7;
+    line-height: 1.6;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.script-header-meta {
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.script-direction {
+    color: #71717a;
+    font-style: italic;
+    margin: 0.75rem 0;
+}
+
+.script-dialogue {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Upload Mechanics and Simulators */
+.media-workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.upload-dropzone-box {
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: border 0.2s ease;
+}
+
+.upload-dropzone-box:hover {
+    border-color: var(--accent-red);
+}
+
+.upload-dropzone-box .cloud-icon {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.upload-dropzone-box input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-progress-container {
+    width: 100%;
+    margin-top: 1.25rem;
+}
+
+.progress-bar-wrapper {
+    background-color: var(--primary-dark);
+    border-radius: 10px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar-fill {
+    background-color: var(--accent-red);
+    height: 100%;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-footer-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
